@@ -1,0 +1,2846 @@
+{
+  "format": "NEXUS_DISPENSE_JOB_V4",
+  "units": "mm",
+  "fiducials": [
+    {
+      "id": "FID1",
+      "x": 78.45,
+      "y": 11.625
+    },
+    {
+      "id": "FID2",
+      "x": 5.55,
+      "y": 21.9
+    }
+  ],
+  "probe_points": [
+    {
+      "x": 1.228,
+      "y": 1.45
+    },
+    {
+      "x": 1.228,
+      "y": 16.45
+    },
+    {
+      "x": 1.228,
+      "y": 31.45
+    },
+    {
+      "x": 1.228,
+      "y": 46.45
+    },
+    {
+      "x": 16.228,
+      "y": 1.45
+    },
+    {
+      "x": 16.228,
+      "y": 16.45
+    },
+    {
+      "x": 16.228,
+      "y": 31.45
+    },
+    {
+      "x": 16.228,
+      "y": 46.45
+    },
+    {
+      "x": 31.228,
+      "y": 1.45
+    },
+    {
+      "x": 31.228,
+      "y": 16.45
+    },
+    {
+      "x": 31.228,
+      "y": 31.45
+    },
+    {
+      "x": 31.228,
+      "y": 46.45
+    },
+    {
+      "x": 46.228,
+      "y": 1.45
+    },
+    {
+      "x": 46.228,
+      "y": 16.45
+    },
+    {
+      "x": 46.228,
+      "y": 31.45
+    },
+    {
+      "x": 46.228,
+      "y": 46.45
+    },
+    {
+      "x": 61.228,
+      "y": 1.45
+    },
+    {
+      "x": 61.228,
+      "y": 16.45
+    },
+    {
+      "x": 61.228,
+      "y": 31.45
+    },
+    {
+      "x": 61.228,
+      "y": 46.45
+    },
+    {
+      "x": 76.228,
+      "y": 1.45
+    },
+    {
+      "x": 76.228,
+      "y": 16.45
+    },
+    {
+      "x": 76.228,
+      "y": 31.45
+    },
+    {
+      "x": 76.228,
+      "y": 46.45
+    }
+  ],
+  "tasks": [
+    {
+      "type": "dot",
+      "seq": 1,
+      "ref": "C1:1",
+      "nozzle": 1,
+      "x": 20.075,
+      "y": 35.025,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 2,
+      "ref": "C1:2",
+      "nozzle": 1,
+      "x": 19.075,
+      "y": 35.025,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 3,
+      "ref": "C2:1",
+      "nozzle": 2,
+      "x": 3.05,
+      "y": 12.75,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 4,
+      "ref": "C2:2",
+      "nozzle": 2,
+      "x": 5.05,
+      "y": 12.75,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 5,
+      "ref": "C3:1",
+      "nozzle": 2,
+      "x": 6.032,
+      "y": 30.243,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 6,
+      "ref": "C3:1",
+      "nozzle": 2,
+      "x": 7.472,
+      "y": 30.243,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 7,
+      "ref": "C3:1",
+      "nozzle": 2,
+      "x": 7.472,
+      "y": 31.107,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 8,
+      "ref": "C3:1",
+      "nozzle": 2,
+      "x": 6.032,
+      "y": 31.107,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 9,
+      "ref": "C3:2",
+      "nozzle": 2,
+      "x": 1.228,
+      "y": 30.243,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 10,
+      "ref": "C3:2",
+      "nozzle": 2,
+      "x": 2.668,
+      "y": 30.243,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 11,
+      "ref": "C3:2",
+      "nozzle": 2,
+      "x": 2.668,
+      "y": 31.107,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 12,
+      "ref": "C3:2",
+      "nozzle": 2,
+      "x": 1.228,
+      "y": 31.107,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 13,
+      "ref": "C5:1",
+      "nozzle": 2,
+      "x": 81.328,
+      "y": 19.818,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 14,
+      "ref": "C5:1",
+      "nozzle": 2,
+      "x": 82.768,
+      "y": 19.818,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 15,
+      "ref": "C5:1",
+      "nozzle": 2,
+      "x": 82.768,
+      "y": 20.682,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 16,
+      "ref": "C5:1",
+      "nozzle": 2,
+      "x": 81.328,
+      "y": 20.682,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 17,
+      "ref": "C5:2",
+      "nozzle": 2,
+      "x": 86.132,
+      "y": 19.818,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 18,
+      "ref": "C5:2",
+      "nozzle": 2,
+      "x": 87.572,
+      "y": 19.818,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 19,
+      "ref": "C5:2",
+      "nozzle": 2,
+      "x": 87.572,
+      "y": 20.682,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 20,
+      "ref": "C5:2",
+      "nozzle": 2,
+      "x": 86.132,
+      "y": 20.682,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 21,
+      "ref": "C6:1",
+      "nozzle": 1,
+      "x": 25.4,
+      "y": 32.85,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 22,
+      "ref": "C6:2",
+      "nozzle": 1,
+      "x": 24.4,
+      "y": 32.85,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 23,
+      "ref": "C7:1",
+      "nozzle": 1,
+      "x": 25.4,
+      "y": 31.35,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 24,
+      "ref": "C7:2",
+      "nozzle": 1,
+      "x": 24.4,
+      "y": 31.35,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 25,
+      "ref": "C8:1",
+      "nozzle": 1,
+      "x": 27.924,
+      "y": 29.705,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 26,
+      "ref": "C8:2",
+      "nozzle": 1,
+      "x": 27.924,
+      "y": 28.435,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 27,
+      "ref": "C8:3",
+      "nozzle": 1,
+      "x": 27.924,
+      "y": 27.165,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 28,
+      "ref": "C8:4",
+      "nozzle": 1,
+      "x": 27.924,
+      "y": 25.895,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 29,
+      "ref": "C8:5",
+      "nozzle": 1,
+      "x": 27.924,
+      "y": 24.625,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 30,
+      "ref": "C8:6",
+      "nozzle": 1,
+      "x": 27.924,
+      "y": 23.355,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 31,
+      "ref": "C8:7",
+      "nozzle": 1,
+      "x": 27.924,
+      "y": 22.085,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 32,
+      "ref": "C8:8",
+      "nozzle": 1,
+      "x": 27.924,
+      "y": 20.815,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 33,
+      "ref": "C8:9",
+      "nozzle": 1,
+      "x": 31.464,
+      "y": 18.236,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 34,
+      "ref": "C8:10",
+      "nozzle": 1,
+      "x": 32.734,
+      "y": 18.236,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 35,
+      "ref": "C8:11",
+      "nozzle": 1,
+      "x": 34.004,
+      "y": 18.236,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 36,
+      "ref": "C8:12",
+      "nozzle": 1,
+      "x": 35.274,
+      "y": 18.236,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 37,
+      "ref": "C8:13",
+      "nozzle": 1,
+      "x": 36.544,
+      "y": 18.236,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 38,
+      "ref": "C8:14",
+      "nozzle": 1,
+      "x": 37.814,
+      "y": 18.236,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 39,
+      "ref": "C8:15",
+      "nozzle": 1,
+      "x": 39.084,
+      "y": 18.236,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 40,
+      "ref": "C8:16",
+      "nozzle": 1,
+      "x": 40.354,
+      "y": 18.236,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 41,
+      "ref": "C8:17",
+      "nozzle": 1,
+      "x": 43.926,
+      "y": 20.803,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 42,
+      "ref": "C8:18",
+      "nozzle": 1,
+      "x": 43.926,
+      "y": 22.073,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 43,
+      "ref": "C8:19",
+      "nozzle": 1,
+      "x": 43.926,
+      "y": 23.343,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 44,
+      "ref": "C8:20",
+      "nozzle": 1,
+      "x": 43.926,
+      "y": 24.613,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 45,
+      "ref": "C8:21",
+      "nozzle": 1,
+      "x": 43.926,
+      "y": 25.883,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 46,
+      "ref": "C8:22",
+      "nozzle": 1,
+      "x": 43.926,
+      "y": 27.153,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 47,
+      "ref": "C8:23",
+      "nozzle": 1,
+      "x": 43.926,
+      "y": 28.423,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 48,
+      "ref": "C8:24",
+      "nozzle": 1,
+      "x": 43.926,
+      "y": 29.693,
+      "volume_mm3": 0.126,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 49,
+      "ref": "C9:1",
+      "nozzle": 2,
+      "x": 74.475,
+      "y": 23.725,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 50,
+      "ref": "C9:2",
+      "nozzle": 2,
+      "x": 74.475,
+      "y": 21.725,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 51,
+      "ref": "C10:1",
+      "nozzle": 1,
+      "x": 60.975,
+      "y": 47.525,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 52,
+      "ref": "C10:2",
+      "nozzle": 1,
+      "x": 60.975,
+      "y": 46.525,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 53,
+      "ref": "C11:1",
+      "nozzle": 1,
+      "x": 69.975,
+      "y": 46.525,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 54,
+      "ref": "C11:2",
+      "nozzle": 1,
+      "x": 69.975,
+      "y": 47.525,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 55,
+      "ref": "C12:1",
+      "nozzle": 2,
+      "x": 81.403,
+      "y": 29.343,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 56,
+      "ref": "C12:1",
+      "nozzle": 2,
+      "x": 82.843,
+      "y": 29.343,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 57,
+      "ref": "C12:1",
+      "nozzle": 2,
+      "x": 82.843,
+      "y": 30.207,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 58,
+      "ref": "C12:1",
+      "nozzle": 2,
+      "x": 81.403,
+      "y": 30.207,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 59,
+      "ref": "C12:2",
+      "nozzle": 2,
+      "x": 86.207,
+      "y": 29.343,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 60,
+      "ref": "C12:2",
+      "nozzle": 2,
+      "x": 87.647,
+      "y": 29.343,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 61,
+      "ref": "C12:2",
+      "nozzle": 2,
+      "x": 87.647,
+      "y": 30.207,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 62,
+      "ref": "C12:2",
+      "nozzle": 2,
+      "x": 86.207,
+      "y": 30.207,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 63,
+      "ref": "C13:1",
+      "nozzle": 2,
+      "x": 84.95,
+      "y": 44.775,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 64,
+      "ref": "C13:2",
+      "nozzle": 2,
+      "x": 86.95,
+      "y": 44.775,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 65,
+      "ref": "C14:1",
+      "nozzle": 2,
+      "x": 14.25,
+      "y": 38.725,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 66,
+      "ref": "C14:2",
+      "nozzle": 2,
+      "x": 14.25,
+      "y": 36.725,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 67,
+      "ref": "C15:1",
+      "nozzle": 1,
+      "x": 34.45,
+      "y": 13.275,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 68,
+      "ref": "C15:2",
+      "nozzle": 1,
+      "x": 35.45,
+      "y": 13.275,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 69,
+      "ref": "C16:1",
+      "nozzle": 2,
+      "x": 81.328,
+      "y": 38.643,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 70,
+      "ref": "C16:1",
+      "nozzle": 2,
+      "x": 82.768,
+      "y": 38.643,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 71,
+      "ref": "C16:1",
+      "nozzle": 2,
+      "x": 82.768,
+      "y": 39.507,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 72,
+      "ref": "C16:1",
+      "nozzle": 2,
+      "x": 81.328,
+      "y": 39.507,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 73,
+      "ref": "C16:2",
+      "nozzle": 2,
+      "x": 86.132,
+      "y": 38.643,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 74,
+      "ref": "C16:2",
+      "nozzle": 2,
+      "x": 87.572,
+      "y": 38.643,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 75,
+      "ref": "C16:2",
+      "nozzle": 2,
+      "x": 87.572,
+      "y": 39.507,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 76,
+      "ref": "C16:2",
+      "nozzle": 2,
+      "x": 86.132,
+      "y": 39.507,
+      "volume_mm3": 0.162,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 77,
+      "ref": "C17:1",
+      "nozzle": 1,
+      "x": 17.825,
+      "y": 24.9,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 78,
+      "ref": "C17:2",
+      "nozzle": 1,
+      "x": 16.825,
+      "y": 24.9,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 79,
+      "ref": "C18:1",
+      "nozzle": 1,
+      "x": 55.375,
+      "y": 19.5,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 80,
+      "ref": "C18:2",
+      "nozzle": 1,
+      "x": 56.375,
+      "y": 19.5,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 81,
+      "ref": "C19:1",
+      "nozzle": 1,
+      "x": 29.45,
+      "y": 8.925,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 82,
+      "ref": "C19:2",
+      "nozzle": 1,
+      "x": 28.45,
+      "y": 8.925,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 83,
+      "ref": "C20:1",
+      "nozzle": 1,
+      "x": 55.375,
+      "y": 15.9,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 84,
+      "ref": "C20:2",
+      "nozzle": 1,
+      "x": 56.375,
+      "y": 15.9,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 85,
+      "ref": "C21:1",
+      "nozzle": 1,
+      "x": 29.45,
+      "y": 12.525,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 86,
+      "ref": "C21:2",
+      "nozzle": 1,
+      "x": 28.45,
+      "y": 12.525,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 87,
+      "ref": "C22:1",
+      "nozzle": 2,
+      "x": 86.925,
+      "y": 53.95,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 88,
+      "ref": "C22:2",
+      "nozzle": 2,
+      "x": 86.925,
+      "y": 51.95,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 89,
+      "ref": "C23:1",
+      "nozzle": 2,
+      "x": 84.575,
+      "y": 25.05,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 90,
+      "ref": "C23:2",
+      "nozzle": 2,
+      "x": 86.575,
+      "y": 25.05,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 91,
+      "ref": "C24:1",
+      "nozzle": 1,
+      "x": 55.375,
+      "y": 13.575,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 92,
+      "ref": "C24:2",
+      "nozzle": 1,
+      "x": 56.375,
+      "y": 13.575,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 93,
+      "ref": "C25:1",
+      "nozzle": 1,
+      "x": 55.375,
+      "y": 11.325,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 94,
+      "ref": "C25:2",
+      "nozzle": 1,
+      "x": 56.375,
+      "y": 11.325,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 95,
+      "ref": "C26:1",
+      "nozzle": 1,
+      "x": 29.45,
+      "y": 14.85,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 96,
+      "ref": "C26:2",
+      "nozzle": 1,
+      "x": 28.45,
+      "y": 14.85,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 97,
+      "ref": "C27:1",
+      "nozzle": 1,
+      "x": 48.175,
+      "y": 18.9,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 98,
+      "ref": "C27:2",
+      "nozzle": 1,
+      "x": 49.175,
+      "y": 18.9,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 99,
+      "ref": "C28:1",
+      "nozzle": 1,
+      "x": 48.325,
+      "y": 24.6,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 100,
+      "ref": "C28:2",
+      "nozzle": 1,
+      "x": 49.325,
+      "y": 24.6,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 101,
+      "ref": "C29:1",
+      "nozzle": 1,
+      "x": 52.55,
+      "y": 18.9,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 102,
+      "ref": "C29:2",
+      "nozzle": 1,
+      "x": 51.55,
+      "y": 18.9,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 103,
+      "ref": "C30:1",
+      "nozzle": 2,
+      "x": 65.25,
+      "y": 23.725,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 104,
+      "ref": "C30:2",
+      "nozzle": 2,
+      "x": 65.25,
+      "y": 21.725,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 105,
+      "ref": "C31:1",
+      "nozzle": 1,
+      "x": 40.175,
+      "y": 13.275,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 106,
+      "ref": "C31:2",
+      "nozzle": 1,
+      "x": 39.175,
+      "y": 13.275,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 107,
+      "ref": "C33:1",
+      "nozzle": 2,
+      "x": 86.875,
+      "y": 6.225,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 108,
+      "ref": "C33:2",
+      "nozzle": 2,
+      "x": 84.875,
+      "y": 6.225,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 109,
+      "ref": "D1:1",
+      "nozzle": 2,
+      "x": 26.1,
+      "y": 35.8,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 110,
+      "ref": "D1:2",
+      "nozzle": 2,
+      "x": 26.1,
+      "y": 39.2,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 111,
+      "ref": "D2:1",
+      "nozzle": 2,
+      "x": 67.35,
+      "y": 42.55,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 112,
+      "ref": "D2:2",
+      "nozzle": 2,
+      "x": 67.35,
+      "y": 45.95,
+      "volume_mm3": 0.144,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 113,
+      "ref": "D3:1",
+      "nozzle": 1,
+      "x": 46.5,
+      "y": 11.2,
+      "volume_mm3": 0.0648,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 114,
+      "ref": "D3:2",
+      "nozzle": 1,
+      "x": 46.5,
+      "y": 13.1,
+      "volume_mm3": 0.0648,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 115,
+      "ref": "D3:3",
+      "nozzle": 1,
+      "x": 44.4,
+      "y": 12.15,
+      "volume_mm3": 0.0648,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 116,
+      "ref": "D4:1",
+      "nozzle": 1,
+      "x": 46.5,
+      "y": 6.25,
+      "volume_mm3": 0.0648,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 117,
+      "ref": "D4:2",
+      "nozzle": 1,
+      "x": 46.5,
+      "y": 8.15,
+      "volume_mm3": 0.0648,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 118,
+      "ref": "D4:3",
+      "nozzle": 1,
+      "x": 44.4,
+      "y": 7.2,
+      "volume_mm3": 0.0648,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 119,
+      "ref": "DA1:1",
+      "nozzle": 1,
+      "x": 34.95,
+      "y": 11.505,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 120,
+      "ref": "DA1:2",
+      "nozzle": 1,
+      "x": 34.95,
+      "y": 10.235,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 121,
+      "ref": "DA1:3",
+      "nozzle": 1,
+      "x": 34.95,
+      "y": 8.965,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 122,
+      "ref": "DA1:4",
+      "nozzle": 1,
+      "x": 34.95,
+      "y": 7.695,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 123,
+      "ref": "DA1:5",
+      "nozzle": 1,
+      "x": 40.35,
+      "y": 7.695,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 124,
+      "ref": "DA1:6",
+      "nozzle": 1,
+      "x": 40.35,
+      "y": 8.965,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 125,
+      "ref": "DA1:7",
+      "nozzle": 1,
+      "x": 40.35,
+      "y": 10.235,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 126,
+      "ref": "DA1:8",
+      "nozzle": 1,
+      "x": 40.35,
+      "y": 11.505,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 127,
+      "ref": "J2:1",
+      "nozzle": 2,
+      "x": 77.925,
+      "y": 29.85,
+      "volume_mm3": 0.12,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 128,
+      "ref": "J3:1",
+      "nozzle": 2,
+      "x": 10.8,
+      "y": 29.85,
+      "volume_mm3": 0.12,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 129,
+      "ref": "JP7:1",
+      "nozzle": 2,
+      "x": 46.49,
+      "y": 35.175,
+      "volume_mm3": 0.12,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 130,
+      "ref": "JP8:1",
+      "nozzle": 2,
+      "x": 46.415,
+      "y": 38.025,
+      "volume_mm3": 0.12,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 131,
+      "ref": "Q1:1",
+      "nozzle": 2,
+      "x": 61.7,
+      "y": 54.86,
+      "volume_mm3": 0.4368,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 132,
+      "ref": "Q1:3",
+      "nozzle": 2,
+      "x": 61.7,
+      "y": 50.29,
+      "volume_mm3": 0.4368,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 133,
+      "ref": "Q1:4",
+      "nozzle": 2,
+      "x": 66.912,
+      "y": 51.087,
+      "volume_mm3": 1.1532,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 134,
+      "ref": "Q1:4",
+      "nozzle": 2,
+      "x": 69.888,
+      "y": 51.087,
+      "volume_mm3": 1.1532,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 135,
+      "ref": "Q1:4",
+      "nozzle": 2,
+      "x": 69.888,
+      "y": 54.063,
+      "volume_mm3": 1.1532,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 136,
+      "ref": "Q1:4",
+      "nozzle": 2,
+      "x": 66.912,
+      "y": 54.063,
+      "volume_mm3": 1.1532,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 137,
+      "ref": "R1:1",
+      "nozzle": 1,
+      "x": 20.075,
+      "y": 36.525,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 138,
+      "ref": "R1:2",
+      "nozzle": 1,
+      "x": 19.075,
+      "y": 36.525,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 139,
+      "ref": "R2:1",
+      "nozzle": 1,
+      "x": 6.9,
+      "y": 2.45,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 140,
+      "ref": "R2:2",
+      "nozzle": 1,
+      "x": 6.9,
+      "y": 1.45,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 141,
+      "ref": "R3:1",
+      "nozzle": 1,
+      "x": 23.05,
+      "y": 29.325,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 142,
+      "ref": "R3:2",
+      "nozzle": 1,
+      "x": 24.05,
+      "y": 29.325,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 143,
+      "ref": "R4:1",
+      "nozzle": 1,
+      "x": 61.275,
+      "y": 53.15,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 144,
+      "ref": "R4:2",
+      "nozzle": 1,
+      "x": 61.275,
+      "y": 52.15,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 145,
+      "ref": "R5:1",
+      "nozzle": 1,
+      "x": 59.25,
+      "y": 47.525,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 146,
+      "ref": "R5:2",
+      "nozzle": 1,
+      "x": 59.25,
+      "y": 46.525,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 147,
+      "ref": "R6:1",
+      "nozzle": 1,
+      "x": 69.975,
+      "y": 44.075,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 148,
+      "ref": "R6:2",
+      "nozzle": 1,
+      "x": 69.975,
+      "y": 43.075,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 149,
+      "ref": "R7:1",
+      "nozzle": 1,
+      "x": 59.25,
+      "y": 42.85,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 150,
+      "ref": "R7:2",
+      "nozzle": 1,
+      "x": 59.25,
+      "y": 43.85,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 151,
+      "ref": "R8:1",
+      "nozzle": 1,
+      "x": 59.4,
+      "y": 54.425,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 152,
+      "ref": "R8:2",
+      "nozzle": 1,
+      "x": 59.4,
+      "y": 53.425,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 153,
+      "ref": "R9:1",
+      "nozzle": 1,
+      "x": 71.625,
+      "y": 46.25,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 154,
+      "ref": "R9:2",
+      "nozzle": 1,
+      "x": 71.625,
+      "y": 45.25,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 155,
+      "ref": "R10:1",
+      "nozzle": 1,
+      "x": 17.825,
+      "y": 26.55,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 156,
+      "ref": "R10:2",
+      "nozzle": 1,
+      "x": 16.825,
+      "y": 26.55,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 157,
+      "ref": "R11:1",
+      "nozzle": 1,
+      "x": 55.375,
+      "y": 18.225,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 158,
+      "ref": "R11:2",
+      "nozzle": 1,
+      "x": 56.375,
+      "y": 18.225,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 159,
+      "ref": "R12:1",
+      "nozzle": 1,
+      "x": 29.45,
+      "y": 10.125,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 160,
+      "ref": "R12:2",
+      "nozzle": 1,
+      "x": 28.45,
+      "y": 10.125,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 161,
+      "ref": "R13:1",
+      "nozzle": 2,
+      "x": 15.375,
+      "y": 8.55,
+      "volume_mm3": 0.2112,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 162,
+      "ref": "R13:2",
+      "nozzle": 2,
+      "x": 15.375,
+      "y": 11.55,
+      "volume_mm3": 0.2112,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 163,
+      "ref": "R14:1",
+      "nozzle": 1,
+      "x": 55.375,
+      "y": 17.1,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 164,
+      "ref": "R14:2",
+      "nozzle": 1,
+      "x": 56.375,
+      "y": 17.1,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 165,
+      "ref": "R15:1",
+      "nozzle": 2,
+      "x": 17.925,
+      "y": 8.55,
+      "volume_mm3": 0.2112,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 166,
+      "ref": "R15:2",
+      "nozzle": 2,
+      "x": 17.925,
+      "y": 11.55,
+      "volume_mm3": 0.2112,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 167,
+      "ref": "R16:1",
+      "nozzle": 2,
+      "x": 49.725,
+      "y": 6.45,
+      "volume_mm3": 0.2112,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 168,
+      "ref": "R16:2",
+      "nozzle": 2,
+      "x": 52.725,
+      "y": 6.45,
+      "volume_mm3": 0.2112,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 169,
+      "ref": "R17:1",
+      "nozzle": 2,
+      "x": 20.475,
+      "y": 8.55,
+      "volume_mm3": 0.2112,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 170,
+      "ref": "R17:2",
+      "nozzle": 2,
+      "x": 20.475,
+      "y": 11.55,
+      "volume_mm3": 0.2112,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 171,
+      "ref": "R18:1",
+      "nozzle": 1,
+      "x": 29.45,
+      "y": 11.325,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 172,
+      "ref": "R18:2",
+      "nozzle": 1,
+      "x": 28.45,
+      "y": 11.325,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 173,
+      "ref": "R19:1",
+      "nozzle": 2,
+      "x": 56.85,
+      "y": 6.45,
+      "volume_mm3": 0.2112,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 174,
+      "ref": "R19:2",
+      "nozzle": 2,
+      "x": 59.85,
+      "y": 6.45,
+      "volume_mm3": 0.2112,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 175,
+      "ref": "R20:1",
+      "nozzle": 1,
+      "x": 55.375,
+      "y": 14.7,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 176,
+      "ref": "R20:2",
+      "nozzle": 1,
+      "x": 56.375,
+      "y": 14.7,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 177,
+      "ref": "R21:1",
+      "nozzle": 2,
+      "x": 68.4,
+      "y": 6.45,
+      "volume_mm3": 0.2112,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 178,
+      "ref": "R21:2",
+      "nozzle": 2,
+      "x": 65.4,
+      "y": 6.45,
+      "volume_mm3": 0.2112,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 179,
+      "ref": "R22:1",
+      "nozzle": 2,
+      "x": 75.375,
+      "y": 6.45,
+      "volume_mm3": 0.2112,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 180,
+      "ref": "R22:2",
+      "nozzle": 2,
+      "x": 72.375,
+      "y": 6.45,
+      "volume_mm3": 0.2112,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 181,
+      "ref": "R23:1",
+      "nozzle": 1,
+      "x": 55.375,
+      "y": 12.45,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 182,
+      "ref": "R23:2",
+      "nozzle": 1,
+      "x": 56.375,
+      "y": 12.45,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 183,
+      "ref": "R24:1",
+      "nozzle": 2,
+      "x": 23.025,
+      "y": 8.55,
+      "volume_mm3": 0.2112,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 184,
+      "ref": "R24:2",
+      "nozzle": 2,
+      "x": 23.025,
+      "y": 11.55,
+      "volume_mm3": 0.2112,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 185,
+      "ref": "R25:1",
+      "nozzle": 1,
+      "x": 29.45,
+      "y": 13.65,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 186,
+      "ref": "R25:2",
+      "nozzle": 1,
+      "x": 28.45,
+      "y": 13.65,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 187,
+      "ref": "R30:1",
+      "nozzle": 1,
+      "x": 13.125,
+      "y": 2.45,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 188,
+      "ref": "R30:2",
+      "nozzle": 1,
+      "x": 13.125,
+      "y": 1.45,
+      "volume_mm3": 0.0432,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 189,
+      "ref": "U2:1",
+      "nozzle": 2,
+      "x": 4.575,
+      "y": 16.89,
+      "volume_mm3": 0.2352,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 190,
+      "ref": "U2:2",
+      "nozzle": 2,
+      "x": 4.575,
+      "y": 19.43,
+      "volume_mm3": 0.2352,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 191,
+      "ref": "U2:3",
+      "nozzle": 2,
+      "x": 4.575,
+      "y": 21.97,
+      "volume_mm3": 0.2352,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 192,
+      "ref": "U2:4",
+      "nozzle": 2,
+      "x": 4.575,
+      "y": 24.51,
+      "volume_mm3": 0.2352,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 193,
+      "ref": "U3:1",
+      "nozzle": 1,
+      "x": 54.65,
+      "y": 38.08,
+      "volume_mm3": 0.1287,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 194,
+      "ref": "U3:2",
+      "nozzle": 1,
+      "x": 54.65,
+      "y": 36.81,
+      "volume_mm3": 0.1287,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 195,
+      "ref": "U3:3",
+      "nozzle": 1,
+      "x": 54.65,
+      "y": 35.54,
+      "volume_mm3": 0.1287,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 196,
+      "ref": "U3:4",
+      "nozzle": 1,
+      "x": 54.65,
+      "y": 34.27,
+      "volume_mm3": 0.1287,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 197,
+      "ref": "U3:5",
+      "nozzle": 1,
+      "x": 54.65,
+      "y": 33,
+      "volume_mm3": 0.1287,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 198,
+      "ref": "U3:6",
+      "nozzle": 1,
+      "x": 54.65,
+      "y": 31.73,
+      "volume_mm3": 0.1287,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 199,
+      "ref": "U3:7",
+      "nozzle": 1,
+      "x": 54.65,
+      "y": 30.46,
+      "volume_mm3": 0.1287,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 200,
+      "ref": "U3:8",
+      "nozzle": 1,
+      "x": 54.65,
+      "y": 29.19,
+      "volume_mm3": 0.1287,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 201,
+      "ref": "U3:9",
+      "nozzle": 1,
+      "x": 54.65,
+      "y": 27.92,
+      "volume_mm3": 0.1287,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 202,
+      "ref": "U3:10",
+      "nozzle": 1,
+      "x": 63.85,
+      "y": 27.92,
+      "volume_mm3": 0.1287,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 203,
+      "ref": "U3:11",
+      "nozzle": 1,
+      "x": 63.85,
+      "y": 29.19,
+      "volume_mm3": 0.1287,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 204,
+      "ref": "U3:12",
+      "nozzle": 1,
+      "x": 63.85,
+      "y": 30.46,
+      "volume_mm3": 0.1287,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 205,
+      "ref": "U3:13",
+      "nozzle": 1,
+      "x": 63.85,
+      "y": 31.73,
+      "volume_mm3": 0.1287,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 206,
+      "ref": "U3:14",
+      "nozzle": 1,
+      "x": 63.85,
+      "y": 33,
+      "volume_mm3": 0.1287,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 207,
+      "ref": "U3:15",
+      "nozzle": 1,
+      "x": 63.85,
+      "y": 34.27,
+      "volume_mm3": 0.1287,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 208,
+      "ref": "U3:16",
+      "nozzle": 1,
+      "x": 63.85,
+      "y": 35.54,
+      "volume_mm3": 0.1287,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 209,
+      "ref": "U3:17",
+      "nozzle": 1,
+      "x": 63.85,
+      "y": 36.81,
+      "volume_mm3": 0.1287,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 210,
+      "ref": "U3:18",
+      "nozzle": 1,
+      "x": 63.85,
+      "y": 38.08,
+      "volume_mm3": 0.1287,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 211,
+      "ref": "U4:1",
+      "nozzle": 1,
+      "x": 65,
+      "y": 46.25,
+      "volume_mm3": 0.0648,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 212,
+      "ref": "U4:2",
+      "nozzle": 1,
+      "x": 64.05,
+      "y": 46.25,
+      "volume_mm3": 0.0648,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 213,
+      "ref": "U4:3",
+      "nozzle": 1,
+      "x": 63.1,
+      "y": 46.25,
+      "volume_mm3": 0.0648,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 214,
+      "ref": "U4:4",
+      "nozzle": 1,
+      "x": 63.1,
+      "y": 44.05,
+      "volume_mm3": 0.0648,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 215,
+      "ref": "U4:5",
+      "nozzle": 1,
+      "x": 65,
+      "y": 44.05,
+      "volume_mm3": 0.0648,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 216,
+      "ref": "U5:1",
+      "nozzle": 2,
+      "x": 83.65,
+      "y": 49.299,
+      "volume_mm3": 0.18,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 217,
+      "ref": "U5:2",
+      "nozzle": 2,
+      "x": 83.65,
+      "y": 51.599,
+      "volume_mm3": 0.18,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 218,
+      "ref": "U5:3",
+      "nozzle": 2,
+      "x": 83.65,
+      "y": 53.899,
+      "volume_mm3": 0.18,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 219,
+      "ref": "U5:4",
+      "nozzle": 2,
+      "x": 77.066,
+      "y": 50.833,
+      "volume_mm3": 0.1536,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 220,
+      "ref": "U5:4",
+      "nozzle": 2,
+      "x": 77.834,
+      "y": 50.833,
+      "volume_mm3": 0.1536,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 221,
+      "ref": "U5:4",
+      "nozzle": 2,
+      "x": 77.834,
+      "y": 52.369,
+      "volume_mm3": 0.1536,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 222,
+      "ref": "U5:4",
+      "nozzle": 2,
+      "x": 77.066,
+      "y": 52.369,
+      "volume_mm3": 0.1536,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 223,
+      "ref": "U6:1",
+      "nozzle": 1,
+      "x": 50.375,
+      "y": 20.875,
+      "volume_mm3": 0.0648,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 224,
+      "ref": "U6:2",
+      "nozzle": 1,
+      "x": 50.375,
+      "y": 21.825,
+      "volume_mm3": 0.0648,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 225,
+      "ref": "U6:3",
+      "nozzle": 1,
+      "x": 50.375,
+      "y": 22.775,
+      "volume_mm3": 0.0648,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 226,
+      "ref": "U6:4",
+      "nozzle": 1,
+      "x": 48.175,
+      "y": 22.775,
+      "volume_mm3": 0.0648,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 227,
+      "ref": "U6:5",
+      "nozzle": 1,
+      "x": 48.175,
+      "y": 20.875,
+      "volume_mm3": 0.0648,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 228,
+      "ref": "U7:1",
+      "nozzle": 2,
+      "x": 68.175,
+      "y": 21.75,
+      "volume_mm3": 0.1152,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 229,
+      "ref": "U7:2",
+      "nozzle": 2,
+      "x": 69.675,
+      "y": 21.75,
+      "volume_mm3": 0.1152,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 230,
+      "ref": "U7:3",
+      "nozzle": 2,
+      "x": 71.175,
+      "y": 21.75,
+      "volume_mm3": 0.1152,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 231,
+      "ref": "U7:4",
+      "nozzle": 2,
+      "x": 69.243,
+      "y": 24.37,
+      "volume_mm3": 0.108,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 232,
+      "ref": "U7:4",
+      "nozzle": 2,
+      "x": 70.107,
+      "y": 24.37,
+      "volume_mm3": 0.108,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 233,
+      "ref": "U7:4",
+      "nozzle": 2,
+      "x": 70.107,
+      "y": 25.33,
+      "volume_mm3": 0.108,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 234,
+      "ref": "U7:4",
+      "nozzle": 2,
+      "x": 69.243,
+      "y": 25.33,
+      "volume_mm3": 0.108,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 235,
+      "ref": "U11:1",
+      "nozzle": 2,
+      "x": 86.925,
+      "y": 9.075,
+      "volume_mm3": 0.1152,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 236,
+      "ref": "U11:2",
+      "nozzle": 2,
+      "x": 86.925,
+      "y": 10.575,
+      "volume_mm3": 0.1152,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 237,
+      "ref": "U11:3",
+      "nozzle": 2,
+      "x": 86.925,
+      "y": 12.075,
+      "volume_mm3": 0.1152,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 238,
+      "ref": "U11:4",
+      "nozzle": 2,
+      "x": 83.345,
+      "y": 10.143,
+      "volume_mm3": 0.108,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 239,
+      "ref": "U11:4",
+      "nozzle": 2,
+      "x": 84.305,
+      "y": 10.143,
+      "volume_mm3": 0.108,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 240,
+      "ref": "U11:4",
+      "nozzle": 2,
+      "x": 84.305,
+      "y": 11.007,
+      "volume_mm3": 0.108,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 241,
+      "ref": "U11:4",
+      "nozzle": 2,
+      "x": 83.345,
+      "y": 11.007,
+      "volume_mm3": 0.108,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 242,
+      "ref": "VO1:1",
+      "nozzle": 1,
+      "x": 15.355,
+      "y": 15.225,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 243,
+      "ref": "VO1:2",
+      "nozzle": 1,
+      "x": 16.625,
+      "y": 15.225,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 244,
+      "ref": "VO1:3",
+      "nozzle": 1,
+      "x": 17.895,
+      "y": 15.225,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 245,
+      "ref": "VO1:4",
+      "nozzle": 1,
+      "x": 19.165,
+      "y": 15.225,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 246,
+      "ref": "VO1:5",
+      "nozzle": 1,
+      "x": 20.435,
+      "y": 15.225,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 247,
+      "ref": "VO1:6",
+      "nozzle": 1,
+      "x": 21.705,
+      "y": 15.225,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 248,
+      "ref": "VO1:7",
+      "nozzle": 1,
+      "x": 22.975,
+      "y": 15.225,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 249,
+      "ref": "VO1:8",
+      "nozzle": 1,
+      "x": 24.245,
+      "y": 15.225,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 250,
+      "ref": "VO1:9",
+      "nozzle": 1,
+      "x": 24.245,
+      "y": 21.525,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 251,
+      "ref": "VO1:10",
+      "nozzle": 1,
+      "x": 22.975,
+      "y": 21.525,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 252,
+      "ref": "VO1:11",
+      "nozzle": 1,
+      "x": 21.705,
+      "y": 21.525,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 253,
+      "ref": "VO1:12",
+      "nozzle": 1,
+      "x": 20.435,
+      "y": 21.525,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 254,
+      "ref": "VO1:13",
+      "nozzle": 1,
+      "x": 19.165,
+      "y": 21.525,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 255,
+      "ref": "VO1:14",
+      "nozzle": 1,
+      "x": 17.895,
+      "y": 21.525,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 256,
+      "ref": "VO1:15",
+      "nozzle": 1,
+      "x": 16.625,
+      "y": 21.525,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 257,
+      "ref": "VO1:16",
+      "nozzle": 1,
+      "x": 15.355,
+      "y": 21.525,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 258,
+      "ref": "VO2:1",
+      "nozzle": 1,
+      "x": 60.805,
+      "y": 11.025,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 259,
+      "ref": "VO2:2",
+      "nozzle": 1,
+      "x": 62.075,
+      "y": 11.025,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 260,
+      "ref": "VO2:3",
+      "nozzle": 1,
+      "x": 63.345,
+      "y": 11.025,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 261,
+      "ref": "VO2:4",
+      "nozzle": 1,
+      "x": 64.615,
+      "y": 11.025,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 262,
+      "ref": "VO2:5",
+      "nozzle": 1,
+      "x": 65.885,
+      "y": 11.025,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 263,
+      "ref": "VO2:6",
+      "nozzle": 1,
+      "x": 67.155,
+      "y": 11.025,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 264,
+      "ref": "VO2:7",
+      "nozzle": 1,
+      "x": 68.425,
+      "y": 11.025,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 265,
+      "ref": "VO2:8",
+      "nozzle": 1,
+      "x": 69.695,
+      "y": 11.025,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 266,
+      "ref": "VO2:9",
+      "nozzle": 1,
+      "x": 69.695,
+      "y": 17.325,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 267,
+      "ref": "VO2:10",
+      "nozzle": 1,
+      "x": 68.425,
+      "y": 17.325,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 268,
+      "ref": "VO2:11",
+      "nozzle": 1,
+      "x": 67.155,
+      "y": 17.325,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 269,
+      "ref": "VO2:12",
+      "nozzle": 1,
+      "x": 65.885,
+      "y": 17.325,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 270,
+      "ref": "VO2:13",
+      "nozzle": 1,
+      "x": 64.615,
+      "y": 17.325,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 271,
+      "ref": "VO2:14",
+      "nozzle": 1,
+      "x": 63.345,
+      "y": 17.325,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 272,
+      "ref": "VO2:15",
+      "nozzle": 1,
+      "x": 62.075,
+      "y": 17.325,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    },
+    {
+      "type": "dot",
+      "seq": 273,
+      "ref": "VO2:16",
+      "nozzle": 1,
+      "x": 60.805,
+      "y": 17.325,
+      "volume_mm3": 0.1209,
+      "z_gap_factor": 0.6
+    }
+  ]
+}

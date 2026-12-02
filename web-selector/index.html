@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Nexus-Paste Selector V4</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>NEXUS-PASTE V4</h1>
+    <input type="file" id="fileInput" multiple
+      accept=".csv,.gbr,.gtp,.gbp,.dxf,.svg,.json,.nbproj"
+      style="display:none">
+    <button class="primary"
+      onclick="document.getElementById('fileInput').click()">
+      + Загрузить файлы</button>
+    <button id="btnModeFid" onclick="Nexus.setTool('fid')">
+      + Репер (FID)</button>
+    <button onclick="Nexus.addCleanTask()">+ Очистка сопла</button>
+    <button onclick="Nexus.optimizeRoute()">
+      Оптимизировать маршрут</button>
+    <button onclick="Nexus.saveProject()">Сохранить .nbproj</button>
+    <button class="success" onclick="Nexus.exportJobV4()">
+      Экспорт dispense_job.json</button>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="panel">
+        <h3>Параметры нанесения</h3>
+        <div class="row"><span>Толщина пасты (мм):</span>
+          <input type="number" id="pasteThick" value="0.12"
+            step="0.01" onchange="Nexus.recalc()"></div>
+        <div class="row"><span>Коррекция объёма (%):</span>
+          <input type="number" id="volTrim" value="100"
+            step="5" onchange="Nexus.recalc()"></div>
+        <div class="row"><span>Порог Сопла 2 (мм):</span>
+          <input type="number" id="nozSplit" value="0.75"
+            step="0.05" onchange="Nexus.recalc()"></div>
+        <div class="row"><span>Ширина валика DXF:</span>
+          <input type="number" id="beadWidth" value="0.80"
+            step="0.1" onchange="Nexus.recalc()"></div>
+        <div class="row"><span>Скорость валика:</span>
+          <input type="number" id="pathFeed" value="1200"
+            step="100"></div>
+        <div class="row"><span>Шаг Z-Probe (мм):</span>
+          <input type="number" id="probeStep" value="15"
+            step="1"></div>
+      </div>
+      <div class="panel">
+        <h3>Слои и отображение</h3>
+        <div class="row"><span>Слой платы:</span>
+          <select id="layerFilter" onchange="Nexus.draw()">
+            <option value="ALL">Все слои</option>
+            <option value="T">Top (Верх)</option>
+            <option value="B">Bottom (Низ)</option>
+          </select></div>
+        <div class="row"><span>Подписи деталей:</span>
+          <input type="checkbox" id="showLabels" checked
+            onchange="Nexus.draw()"></div>
+        <div class="row"><span>Показать траекторию:</span>
+          <input type="checkbox" id="showRoute" checked
+            onchange="Nexus.draw()"></div>
+      </div>
+      <div class="panel">
+        <h3>Статистика проекта</h3>
+        <div id="statsBox"
+          style="font-size:12px;line-height:1.5;color:#cbd5e0;">
+          Файлы не загружены</div>
+      </div>
+      <div class="panel"
+        style="flex:1;display:flex;flex-direction:column;min-height:160px;">
+        <h3>Список деталей</h3>
+        <div style="display:flex;gap:4px;margin-bottom:6px;">
+          <input type="text" id="compSearch"
+            placeholder="Поиск (U3, R1...)"
+            oninput="Nexus.renderCompList()"
+            style="width:100%;text-align:left;">
+          <button onclick="Nexus.toggleAllComps(true)">+</button>
+          <button onclick="Nexus.toggleAllComps(false)">-</button>
+        </div>
+        <div id="compListBox"
+          style="overflow-y:auto;flex:1;font-size:11px;
+          display:flex;flex-direction:column;gap:3px;"></div>
+      </div>
+    </aside>
+    <main class="canvas-wrap" id="canvasWrap">
+      <canvas id="boardCanvas"></canvas>
+    </main>
+  </div>
+  <footer class="statusbar">
+    <span id="logText">Готов к работе. Загрузите файлы.</span>
+    <span id="coordText">X: 0.00 | Y: 0.00</span>
+  </footer>
+  <script src="js/core.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/parsers.js"></script>
+  <script src="js/render.js"></script>
+</body>
+</html>

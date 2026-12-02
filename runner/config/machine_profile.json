@@ -1,0 +1,85 @@
+﻿{
+    "port":  "COM3",
+    "baudrate":  115200,
+    "rx_buffer_size":  128,
+    "speeds":  {
+                   "xy_travel":  6000,
+                   "z_travel":  2000,
+                   "z_plunge":  800
+               },
+    "z_safe":  10.0,
+    "probe":  {
+                  "mode":  "touch_probe",
+                  "sensor_offset":  [
+                                        15.0,
+                                        -10.0
+                                    ],
+                  "z_start":  5.0,
+                  "z_min":  -5.0,
+                  "feed":  150
+              },
+    "nozzles":  {
+                    "1":  {
+                              "diameter":  0.25,
+                              "offset":  [
+                                             0.0,
+                                             0.0
+                                         ],
+                              "head_type":  "pneumatic"
+                          },
+                    "2":  {
+                              "diameter":  0.5,
+                              "offset":  [
+                                             25.0,
+                                             0.0
+                                         ],
+                              "head_type":  "stepper"
+                          }
+                },
+    "head_params":  {
+                        "pneumatic":  {
+                                          "valve_pin":  0,
+                                          "vac_pin":  1,
+                                          "ms_per_mm3":  850.0,
+                                          "vac_pulse_ms":  15.0,
+                                          "whip_dist":  1.5,
+                                          "whip_feed":  3000
+                                      },
+                        "stepper":  {
+                                        "axis":  "A",
+                                        "steps_per_mm3":  12.5,
+                                        "retract_mm":  0.25,
+                                        "retract_feed":  600
+                                    },
+                        "dc_brake":  {
+                                         "pwm_max":  1000,
+                                         "pre_delay_ms":  40,
+                                         "brake_ms":  20
+                                     },
+                        "bridge_fd":  {
+                                          "strobe_pin":  2
+                                      }
+                    },
+    "stations":  {
+                     "park":  [
+                                  0.0,
+                                  0.0
+                              ],
+                     "purge":  [
+                                   10.0,
+                                   5.0
+                               ],
+                     "brush_start":  [
+                                         20.0,
+                                         5.0
+                                     ],
+                     "brush_end":  [
+                                       40.0,
+                                       5.0
+                                   ],
+                     "brush_z":  0.5,
+                     "clean_every_dots":  0,
+                     "clean_on_start":  false,
+                     "clean_on_toolchange":  true
+                 }
+}
