@@ -1,9 +1,10 @@
-﻿window.Nexus = window.Nexus || {};
+  ﻿window.Nexus = window.Nexus || {};
 
 Nexus.state = {
   pads: [],
   paths: [],
   fiducials: [],
+  cleanMarks: [],
   lib: {},
   tool: 'select',
   cam: { x: 40, y: 40, scale: 6.0 }
@@ -76,14 +77,9 @@ Nexus.exportJobV4 = function() {
     const subVol = +(p.vol / subPts.length).toFixed(5);
     subPts.forEach(pt => {
       tasks.push({
-        type: 'dot',
-        seq: seq++,
-        ref: `${p.comp}:${p.pin}`,
-        nozzle: p.nozzle,
-        x: +pt[0].toFixed(3),
-        y: +pt[1].toFixed(3),
-        volume_mm3: subVol,
-        z_gap_factor: 0.6
+        type: 'dot', seq: seq++, ref: `${p.comp}:${p.pin}`,
+        nozzle: p.nozzle, x: +pt[0].toFixed(3), y: +pt[1].toFixed(3),
+        volume_mm3: subVol, z_gap_factor: 0.6
       });
     });
   });
@@ -93,16 +89,15 @@ Nexus.exportJobV4 = function() {
 
   activePaths.forEach(path => {
     tasks.push({
-      type: 'path',
-      seq: seq++,
-      ref: path.name || 'VECTOR_PATH',
-      nozzle: path.nozzle,
-      bead_width_mm: beadW,
-      volume_per_mm: +(path.volPerMm || 0.25).toFixed(4),
-      feed_mm_min: feed,
-      closed: !!path.closed,
+      type: 'path', seq: seq++, ref: path.name || 'VECTOR_PATH', nozzle: path.nozzle,
+      bead_width_mm: beadW, volume_per_mm: +(path.volPerMm || 0.25).toFixed(4),
+      feed_mm_min: feed, closed: !!path.closed,
       points: path.points.map(pt => [+pt[0].toFixed(3), +pt[1].toFixed(3)])
     });
+  });
+
+  Nexus.state.cleanMarks.forEach(mark => {
+    tasks.push({ type: 'clean', seq: seq++, ref: 'BRUSH_CLEAN', after_dot: mark.after_dot });
   });
 
   const job = {
@@ -110,22 +105,20 @@ Nexus.exportJobV4 = function() {
     units: 'mm',
     fiducials: Nexus.state.fiducials.map((f, i) => ({
       id: f.id || `FID${i + 1}`,
-      x: +f.x.toFixed(3),
-      y: +f.y.toFixed(3)
+      x: +f.x.toFixed(3), y: +f.y.toFixed(3)
     })),
     probe_points: Nexus.buildProbeGrid(tasks),
     tasks: tasks
   };
 
-  Nexus.state.cleanMarks.forEach(cm => tasks.push({ type: 'clean', seq: seq++, ref: 'BRUSH_CLEAN' }));
   const blob = new Blob([JSON.stringify(job, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'dispense_job.json';
   a.click();
+  URL.revokeObjectURL(a.href);
   Nexus.log(`Экспортировано задание V4: ${tasks.length} операций, ${job.probe_points.length} точек Z-Map`);
 };
-
 
 Nexus.saveProject = function() {
   const usedFps = new Set();
@@ -135,9 +128,7 @@ Nexus.saveProject = function() {
     const ck = k.toUpperCase().replace(/[^A-Z0-9]/g, '');
     usedFps.forEach(fp => {
       const cfp = fp.toUpperCase().replace(/[^A-Z0-9]/g, '');
-      if (cfp === ck || (ck.length >= 4 && cfp.includes(ck))) {
-        compactLib[k] = Nexus.state.lib[k];
-      }
+      if (cfp === ck || (ck.length >= 4 && cfp.includes(ck))) compactLib[k] = Nexus.state.lib[k];
     });
   }
   const proj = {
@@ -153,14 +144,15 @@ Nexus.saveProject = function() {
     used_lib: compactLib,
     fiducials: Nexus.state.fiducials,
     pads: Nexus.state.pads,
-    paths: Nexus.state.paths
+    paths: Nexus.state.paths,
+    cleanMarks: Nexus.state.cleanMarks
   };
-  Nexus.state.cleanMarks.forEach(cm => tasks.push({ type: 'clean', seq: seq++, ref: 'BRUSH_CLEAN' }));
   const blob = new Blob([JSON.stringify(proj, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'board_project.nbproj';
   a.click();
+  URL.revokeObjectURL(a.href);
   Nexus.log('Проект сохранён в board_project.nbproj (корпусов: ' + Object.keys(compactLib).length + ')');
 };
 
@@ -181,6 +173,7 @@ Nexus.loadProject = function(name, text) {
     Nexus.state.fiducials = proj.fiducials || [];
     Nexus.state.pads = proj.pads || [];
     Nexus.state.paths = proj.paths || [];
+    Nexus.state.cleanMarks = proj.cleanMarks || [];
     Nexus.recalc();
     if (Nexus.renderCompList) Nexus.renderCompList();
     if (Nexus.fitView) Nexus.fitView();
@@ -190,7 +183,6 @@ Nexus.loadProject = function(name, text) {
   }
 };
 
-Nexus.state.cleanMarks = [];
 Nexus.addCleanTask = function() {
   const activeCount = Nexus.state.pads.filter(p => p.selected).length;
   Nexus.state.cleanMarks.push({ after_dot: activeCount });

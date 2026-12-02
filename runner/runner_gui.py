@@ -1,9 +1,17 @@
-﻿import os, json, threading, tkinter as tk
+import json
+import os
+import sys
+import threading
+import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
+
 import serial.tools.list_ports
 from nexus_runner import NexusRunner
 
-PROFILE_PATH = "config/machine_profile.json"
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+PROFILE_PATH = os.path.join(BASE_DIR, "config", "machine_profile.json")
+
 
 class RunnerApp:
     def __init__(self, root):
@@ -15,12 +23,10 @@ class RunnerApp:
 
         nb = ttk.Notebook(root)
         nb.pack(fill="both", expand=True, padx=8, pady=8)
-
         self.tab_run = ttk.Frame(nb)
         self.tab_cfg = ttk.Frame(nb)
         nb.add(self.tab_run, text="  Пульт оператора  ")
         nb.add(self.tab_cfg, text="  Настройки станка  ")
-
         self.build_run_tab()
         self.build_cfg_tab()
 
@@ -35,7 +41,6 @@ class RunnerApp:
     def build_run_tab(self):
         top = ttk.LabelFrame(self.tab_run, text="Подключение и задание", padding=10)
         top.pack(fill="x", padx=8, pady=6)
-
         ttk.Label(top, text="COM-порт:").grid(row=0, column=0, sticky="w")
         self.cb_port = ttk.Combobox(top, width=12)
         self.cb_port.set(self.cfg.get("port", "COM3"))
@@ -47,7 +52,7 @@ class RunnerApp:
 
         ttk.Label(top, text="Файл задания:").grid(row=1, column=0, sticky="w", pady=8)
         self.ent_job = ttk.Entry(top, width=48)
-        self.ent_job.insert(0, "dispense_job.json")
+        self.ent_job.insert(0, os.path.join(BASE_DIR, "dispense_job.json"))
         self.ent_job.grid(row=1, column=1, columnspan=3, padx=5, sticky="we")
         ttk.Button(top, text="Обзор...", command=self.browse_job).grid(row=1, column=4)
 
@@ -63,7 +68,7 @@ class RunnerApp:
 
     def refresh_ports(self):
         ports = [p.device for p in serial.tools.list_ports.comports()]
-        self.cb_port["values"] = ports or ["COM3"]
+        self.cb_port["values"] = ports or [self.cfg.get("port", "COM3")]
 
     def browse_job(self):
         p = filedialog.askopenfilename(filetypes=[("JSON задания", "*.json")])
@@ -75,7 +80,7 @@ class RunnerApp:
         ttk.Label(parent, text=label).grid(row=r, column=c, sticky="w", padx=4, pady=3)
         e = ttk.Entry(parent, width=12)
         e.insert(0, str(val))
-        e.grid(row=r, column=c+1, padx=4, pady=3)
+        e.grid(row=r, column=c + 1, padx=4, pady=3)
         self.vars[key_path] = e
 
     def build_cfg_tab(self):
@@ -85,7 +90,6 @@ class RunnerApp:
         self.add_field(f1, 0, 0, "Скорость XY (мм/мин):", "speeds.xy_travel", c["speeds"]["xy_travel"])
         self.add_field(f1, 0, 2, "Скорость Z (мм/мин):", "speeds.z_plunge", c["speeds"]["z_plunge"])
         self.add_field(f1, 0, 4, "Безопасная Z (мм):", "z_safe", c["z_safe"])
-
         ttk.Label(f1, text="Режим Z-MAP:").grid(row=1, column=0, sticky="w", padx=4)
         self.cb_probe = ttk.Combobox(f1, width=12, values=["none", "touch_probe", "optic_hub"])
         self.cb_probe.set(c["probe"]["mode"])
@@ -139,46 +143,56 @@ class RunnerApp:
             c["head_params"]["dc_brake"]["pwm_max"] = int(float(self.vars["hp.dc.pwm"].get()))
             with open(PROFILE_PATH, "w", encoding="utf-8") as f:
                 json.dump(c, f, indent=2, ensure_ascii=False)
-            messagebox.showinfo("Сохранено", "Настройки станка успешно записаны в machine_profile.json!")
+            return True
         except Exception as e:
-            messagebox.showerror("Ошибка", str(e))
+            messagebox.showerror("Ошибка сохранения", str(e))
+            return False
 
     def start_job(self):
         job = self.ent_job.get()
         if not os.path.exists(job):
             messagebox.showerror("Ошибка", f"Файл не найден: {job}")
             return
-        self.save_cfg()
+        if not self.save_cfg():
+            return
         self.txt_log.delete("1.0", "end")
         threading.Thread(target=self._worker, args=(job,), daemon=True).start()
 
     def _worker(self, job):
-        import sys
         old_out = sys.stdout
+        app = self
+
         class Redirect:
-            def write(_, s):
-                if s.strip(): self.root.after(0, self.log, s.rstrip())
-            def flush(_): pass
+            def write(_, text):
+                if text.strip():
+                    app.root.after(0, app.log, text.rstrip())
+            def flush(_):
+                pass
+
         sys.stdout = Redirect()
         try:
-            r = NexusRunner(PROFILE_PATH, dry_run=self.var_dry.get())
-            r.run_job(job)
+            runner = NexusRunner(PROFILE_PATH, dry_run=self.var_dry.get())
+            runner.run_job(job)
         except Exception as e:
             self.root.after(0, self.log, f"[ОШИБКА] {e}")
         finally:
             sys.stdout = old_out
 
     def run_service(self, action):
-        self.save_cfg()
-        r = NexusRunner(PROFILE_PATH, dry_run=self.var_dry.get())
-        r.motion.connect()
-        if action == "clean": r.clean_nozzle()
-        elif action == "park":
-            pk = r.cfg["stations"]["park"]
-            r.motion.move_z(r.cfg["z_safe"], r.cfg["speeds"]["z_travel"])
-            r.motion.move_xy(pk[0], pk[1], r.cfg["speeds"]["xy_travel"])
-        r.motion.close()
-        self.log(f"[СЕРВИС] Команда '{action}' выполнена.")
+        if not self.save_cfg():
+            return
+        runner = NexusRunner(PROFILE_PATH, dry_run=self.var_dry.get())
+        runner.motion.connect()
+        try:
+            if action == "clean":
+                runner.clean_nozzle()
+            elif action == "park":
+                park = runner.cfg["stations"]["park"]
+                runner.motion.move_z(runner.cfg["z_safe"], runner.cfg["speeds"]["z_travel"])
+                runner.motion.move_xy(float(park[0]), float(park[1]), runner.cfg["speeds"]["xy_travel"])
+        finally:
+            runner.motion.close()
+
 
 if __name__ == "__main__":
     root = tk.Tk()

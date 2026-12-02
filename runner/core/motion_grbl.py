@@ -1,6 +1,7 @@
 import time
 import serial
 
+
 class MotionGrbl:
     def __init__(self, port, baudrate=115200, rx_buf_size=128, dry_run=False):
         self.port = port
@@ -21,12 +22,14 @@ class MotionGrbl:
         self.wait_idle()
 
     def _read_ack(self):
-        line = self.ser.readline().decode('ascii', errors='ignore').strip()
-        if line == 'ok' or line.startswith('error:'):
+        line = self.ser.readline().decode("ascii", errors="ignore").strip()
+        if line == "ok":
             if self.sent_lengths:
                 self.sent_lengths.pop(0)
-            if line.startswith('error:'):
-                raise RuntimeError(f"Ошибка grblHAL: {line}")
+        elif line.startswith("error:"):
+            if self.sent_lengths:
+                self.sent_lengths.pop(0)
+            raise RuntimeError(f"Ошибка grblHAL: {line}")
         return line
 
     def send_line(self, cmd):
@@ -36,7 +39,7 @@ class MotionGrbl:
         if self.dry_run:
             print(f"  >> {cmd}")
             return
-        payload = (cmd + "\n").encode('ascii')
+        payload = (cmd + "\n").encode("ascii")
         while sum(self.sent_lengths) + len(payload) > self.rx_buf_size:
             self._read_ack()
         self.ser.write(payload)
@@ -61,32 +64,37 @@ class MotionGrbl:
         self.wait_idle()
         self.ser.write(b"?")
         while True:
-            resp = self.ser.readline().decode('ascii', errors='ignore').strip()
+            resp = self.ser.readline().decode("ascii", errors="ignore").strip()
             if resp.startswith("<") and "MPos:" in resp:
-                part = resp.split("MPos:")[1].split("|")[0]
-                coords = [float(v) for v in part.split(",")]
-                return tuple(coords[:3])
+                try:
+                    part = resp.split("MPos:", 1)[1].split("|", 1)[0].rstrip(">")
+                    coords = [float(v) for v in part.split(",")]
+                    return tuple(coords[:3])
+                except (ValueError, IndexError):
+                    continue
 
     def probe_z(self, z_min, feed, z_retract):
         if self.dry_run:
             self.send_line(f"G38.2 Z{z_min:.3f} F{feed}")
-            self.move_z(z_retract, self.baudrate and 2000)
+            self.move_z(z_retract, 2000)
             return 0.05
         self.wait_idle()
-        payload = f"G38.2 Z{z_min:.3f} F{feed}\n".encode('ascii')
+        payload = f"G38.2 Z{z_min:.3f} F{feed}\n".encode("ascii")
         self.ser.write(payload)
         self.sent_lengths.append(len(payload))
         z_hit = None
         while self.sent_lengths:
             resp = self._read_ack()
-            if resp.startswith("[PRB:") and ":1]" in resp:
-                coords = resp.split("[PRB:")[1].split(":")[0].split(",")
-                z_hit = float(coords[2])
+            if resp.startswith("[PRB:"):
+                try:
+                    data = resp.split("[PRB:", 1)[1].split(":", 1)[0].split(",")
+                    z_hit = float(data[2])
+                except (IndexError, ValueError):
+                    pass
         if z_hit is None:
             raise RuntimeError("Сбой зондирования: датчик не сработал до z_min")
         self.move_z(z_retract, 2000)
         return z_hit
-
 
     def close(self):
         if self.ser and self.ser.is_open:
