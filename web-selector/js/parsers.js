@@ -1,239 +1,160 @@
 window.Nexus = window.Nexus || {};
 
 Nexus.state.lib = Object.assign({
-  "0402": { pads: [
-    { pin: 1, x: -0.5, y: 0, w: 0.6, h: 0.6 },
-    { pin: 2, x: 0.5, y: 0, w: 0.6, h: 0.6 }
-  ]},
-  "0603": { pads: [
-    { pin: 1, x: -0.8, y: 0, w: 0.8, h: 0.8 },
-    { pin: 2, x: 0.8, y: 0, w: 0.8, h: 0.8 }
-  ]},
-  "0805": { pads: [
-    { pin: 1, x: -1.0, y: 0, w: 1.0, h: 1.2 },
-    { pin: 2, x: 1.0, y: 0, w: 1.0, h: 1.2 }
-  ]},
-  "1206": { pads: [
-    { pin: 1, x: -1.5, y: 0, w: 1.1, h: 1.6 },
-    { pin: 2, x: 1.5, y: 0, w: 1.1, h: 1.6 }
-  ]},
-  "SIP4": { pads: [
-    { pin: 1, x: -3.81, y: 0, w: 1.4, h: 1.4 },
-    { pin: 2, x: -1.27, y: 0, w: 1.4, h: 1.4 },
-    { pin: 3, x: 1.27, y: 0, w: 1.4, h: 1.4 },
-    { pin: 4, x: 3.81, y: 0, w: 1.4, h: 1.4 }
-  ]},
-  "SOT235": { pads: [
-    { pin: 1, x: -0.95, y: -1.1, w: 0.6, h: 0.9 },
-    { pin: 2, x: 0, y: -1.1, w: 0.6, h: 0.9 },
-    { pin: 3, x: 0.95, y: -1.1, w: 0.6, h: 0.9 },
-    { pin: 4, x: 0.95, y: 1.1, w: 0.6, h: 0.9 },
-    { pin: 5, x: -0.95, y: 1.1, w: 0.6, h: 0.9 }
-  ]},
-  "SOT89": { pads: [
-    { pin: 1, x: -1.5, y: -1.8, w: 0.8, h: 1.2 },
-    { pin: 2, x: 0, y: -1.8, w: 0.8, h: 1.2 },
-    { pin: 3, x: 1.5, y: -1.8, w: 0.8, h: 1.2 },
-    { pin: 4, x: 0, y: 1.3, w: 1.8, h: 2.0, strategy: "grid" }
-  ]},
-  "SOT2234": { pads: [
-    { pin: 1, x: -2.3, y: -3.1, w: 1.0, h: 1.5 },
-    { pin: 2, x: 0, y: -3.1, w: 1.0, h: 1.5 },
-    { pin: 3, x: 2.3, y: -3.1, w: 1.0, h: 1.5 },
-    { pin: 4, x: 0, y: 3.1, w: 3.2, h: 1.6, strategy: "grid" }
-  ]},
-  "SOIC16": { pads: Array.from({ length: 16 }, (_, i) => ({
-    pin: i + 1,
-    x: i < 8 ? -4.445 + i * 1.27 : 4.445 - (i - 8) * 1.27,
-    y: i < 8 ? -3.15 : 3.15,
-    w: 0.65, h: 1.55
-  }))},
-  "SOIC18": { pads: Array.from({ length: 18 }, (_, i) => ({
-    pin: i + 1,
-    x: i < 9 ? -5.08 + i * 1.27 : 5.08 - (i - 9) * 1.27,
-    y: i < 9 ? -4.6 : 4.6,
-    w: 0.65, h: 1.65
-  }))}
+  "0402": { pads: [{ pin: 1, x: -0.5, y: 0, w: 0.6, h: 0.6 }, { pin: 2, x: 0.5, y: 0, w: 0.6, h: 0.6 }] },
+  "0603": { pads: [{ pin: 1, x: -0.8, y: 0, w: 0.8, h: 0.8 }, { pin: 2, x: 0.8, y: 0, w: 0.8, h: 0.8 }] },
+  "0805": { pads: [{ pin: 1, x: -1, y: 0, w: 1, h: 1.2 }, { pin: 2, x: 1, y: 0, w: 1, h: 1.2 }] },
+  "1206": { pads: [{ pin: 1, x: -1.5, y: 0, w: 1.1, h: 1.6 }, { pin: 2, x: 1.5, y: 0, w: 1.1, h: 1.6 }] }
 }, Nexus.state.lib);
 
 Nexus.handleFiles = function(fileList) {
-  const files = Array.from(fileList).sort((a, b) =>
-    a.name.toLowerCase().endsWith('.json') ? -1 : 1
-  );
+  const files = Array.from(fileList || []).sort((a, b) => {
+    const aj = /\.(json|nbproj)$/i.test(a.name), bj = /\.(json|nbproj)$/i.test(b.name);
+    return aj === bj ? 0 : (aj ? -1 : 1);
+  });
   files.forEach(file => {
     const reader = new FileReader();
-    reader.onload = e => {
-      const text = e.target.result;
-      const ext = file.name.split('.').pop().toLowerCase();
-      if (ext === 'nbproj') Nexus.loadProject(file.name, text);
-      else if (ext === 'json') Nexus.parseLibJSON(file.name, text);
-      else if (ext === 'csv') Nexus.parseCSV(file.name, text);
-      else if (['gbr', 'gtp', 'gbp'].includes(ext))
-        Nexus.parseGerber(file.name, text);
-      else if (ext === 'dxf') Nexus.parseDXF(file.name, text);
-      else if (ext === 'svg') Nexus.parseSVG(file.name, text);
-      Nexus.recalc();
-      if (Nexus.renderCompList) Nexus.renderCompList();
-      if (Nexus.fitView) Nexus.fitView();
+    reader.onload = event => {
+      try {
+        const text = event.target.result;
+        const ext = file.name.split('.').pop().toLowerCase();
+        if (ext === 'nbproj') Nexus.loadProject(file.name, text);
+        else if (ext === 'json') Nexus.parseLibJSON(file.name, text);
+        else if (ext === 'csv') Nexus.parseCSV(file.name, text);
+        else if (['gbr', 'gtp', 'gbp'].includes(ext)) Nexus.parseGerber(file.name, text);
+        else if (ext === 'dxf') Nexus.parseDXF(file.name, text);
+        else if (ext === 'svg') Nexus.parseSVG(file.name, text);
+        else throw new Error('Неподдерживаемый формат: .' + ext);
+        if (Nexus.recalc) Nexus.recalc();
+        if (Nexus.renderCompList) Nexus.renderCompList();
+        if (Nexus.fitView) Nexus.fitView();
+      } catch (error) {
+        Nexus.log('Ошибка загрузки ' + file.name + ': ' + error.message);
+        console.error(error);
+      }
     };
+    reader.onerror = () => Nexus.log('Не удалось прочитать файл ' + file.name);
     reader.readAsText(file);
   });
 };
 
 Nexus.parseLibJSON = function(name, text) {
-  try {
-    const data = JSON.parse(text);
-    Object.assign(Nexus.state.lib, data.footprints || data);
-    const cnt = Object.keys(Nexus.state.lib).length;
-    Nexus.log(`Библиотека ${name}: в базе ${cnt} корпусов`);
-  } catch (err) {
-    alert('Ошибка JSON: ' + err.message);
-  }
+  const data = JSON.parse(text);
+  Object.assign(Nexus.state.lib, data.footprints || data);
+  Nexus.log(`Библиотека ${name}: в базе ${Object.keys(Nexus.state.lib).length} корпусов`);
 };
 
 Nexus.resolveAngleByPin1 = function(libPads, mx, my, px, py, rot) {
-  if (!libPads || !libPads.length || isNaN(px) || isNaN(py))
-    return rot || 0;
+  if (!libPads || !libPads.length || !Number.isFinite(px) || !Number.isFinite(py)) return rot || 0;
   if (Math.hypot(px - mx, py - my) < 0.05) return rot || 0;
-  const p1 = libPads[0];
+  const pad = libPads[0];
   let best = rot || 0, minErr = Infinity;
-  [0, 90, 180, 270].forEach(off => {
-    const ang = ((rot || 0) + off) % 360;
-    const rad = ang * Math.PI / 180;
-    const gx = mx + (p1.x * Math.cos(rad) - p1.y * Math.sin(rad));
-    const gy = my + (p1.x * Math.sin(rad) + p1.y * Math.cos(rad));
+  [0, 90, 180, 270].forEach(offset => {
+    const angle = ((rot || 0) + offset) % 360, rad = angle * Math.PI / 180;
+    const gx = mx + pad.x * Math.cos(rad) - pad.y * Math.sin(rad);
+    const gy = my + pad.x * Math.sin(rad) + pad.y * Math.cos(rad);
     const err = Math.hypot(gx - px, gy - py);
-    if (err < minErr) { minErr = err; best = ang; }
+    if (err < minErr) { minErr = err; best = angle; }
   });
   return minErr <= 0.45 ? best : (rot || 0);
 };
 
 Nexus.parseCSV = function(name, text) {
-  const lines = text.split(/\r?\n/).filter(l => l.trim());
-  if (lines.length < 2) return;
+  const lines = text.split(/\r?\n/).filter(line => line.trim());
+  if (lines.length < 2) throw new Error('CSV пуст или содержит только заголовок');
   const sep = lines[0].includes(';') ? ';' : ',';
-  const split = l => l.split(sep).map(
-    s => s.replace(/^"|"$/g, '').trim()
-  );
-  const hdr = split(lines[0]).map(h => h.toLowerCase());
-
-  const iDes = hdr.findIndex(h => h.includes('designator'));
-  const iFp = hdr.findIndex(
-    h => h.includes('footprint') || h.includes('pattern')
-  );
-  const iMx = hdr.findIndex(h => h === 'mid x' || h === 'x');
-  const iMy = hdr.findIndex(h => h === 'mid y' || h === 'y');
-  const iPx = hdr.findIndex(h => h === 'pad x');
-  const iPy = hdr.findIndex(h => h === 'pad y');
-  const iLay = hdr.findIndex(
-    h => h.includes('layer') || h.includes('side')
-  );
-  const iRot = hdr.findIndex(h => h.includes('rot'));
+  const split = line => {
+    const out = []; let value = '', quoted = false;
+    for (let i = 0; i < line.length; i++) {
+      if (line[i] === '"' && line[i + 1] === '"' && quoted) { value += '"'; i++; }
+      else if (line[i] === '"') quoted = !quoted;
+      else if (line[i] === sep && !quoted) { out.push(value.trim()); value = ''; }
+      else value += line[i];
+    }
+    out.push(value.trim()); return out;
+  };
+  const headers = split(lines[0]).map(value => value.toLowerCase());
+  const find = predicate => headers.findIndex(predicate);
+  const iDes = find(h => h.includes('designator') || h === 'ref' || h === 'reference');
+  const iFp = find(h => h.includes('footprint') || h.includes('pattern'));
+  const iMx = find(h => h === 'mid x' || h === 'x' || h.includes('center x'));
+  const iMy = find(h => h === 'mid y' || h === 'y' || h.includes('center y'));
+  const iPx = find(h => h === 'pad x'), iPy = find(h => h === 'pad y');
+  const iLay = find(h => h.includes('layer') || h.includes('side'));
+  const iRot = find(h => h.includes('rot'));
+  if (iMx < 0 || iMy < 0) throw new Error('В CSV не найдены колонки координат X/Y');
 
   Nexus.state.pads = [];
   Nexus.state.fiducials = [];
   let total = 0, matched = 0;
-
   for (let i = 1; i < lines.length; i++) {
-    const c = split(lines[i]);
-    if (c.length <= Math.max(iMx, iMy)) continue;
-    const des = c[iDes] || `P${i}`, fp = c[iFp] || '';
-    const mx = parseFloat(c[iMx]), my = parseFloat(c[iMy]);
-    if (isNaN(mx) || isNaN(my)) continue;
-
-    if (des.toUpperCase().startsWith('FID') ||
-        fp.toUpperCase().includes('FIDUCIAL')) {
-      Nexus.state.fiducials.push({ id: des, x: mx, y: my });
-      continue;
+    const cols = split(lines[i]);
+    const get = index => index >= 0 ? cols[index] : '';
+    const des = get(iDes) || `P${i}`, fp = get(iFp);
+    const mx = parseFloat(get(iMx)), my = parseFloat(get(iMy));
+    if (!Number.isFinite(mx) || !Number.isFinite(my)) continue;
+    if (/^FID/i.test(des) || /FIDUCIAL/i.test(fp)) {
+      Nexus.state.fiducials.push({ id: des, x: mx, y: my }); continue;
     }
-
     total++;
-    const px = iPx >= 0 ? parseFloat(c[iPx]) : NaN;
-    const py = iPy >= 0 ? parseFloat(c[iPy]) : NaN;
-    const rot = iRot >= 0 ? (parseFloat(c[iRot]) || 0) : 0;
-    const lRaw = (iLay >= 0 ? c[iLay] : 'T').toUpperCase();
-    const layer = lRaw.startsWith('B') ? 'B' : 'T';
-
+    const px = parseFloat(get(iPx)), py = parseFloat(get(iPy));
+    const rot = parseFloat(get(iRot)) || 0;
+    const layer = /^B/i.test(get(iLay) || 'T') ? 'B' : 'T';
     const cleanFp = fp.toUpperCase().replace(/[^A-Z0-9]/g, '');
     let part = null;
-    for (const k in Nexus.state.lib) {
-      const ck = k.toUpperCase().replace(/[^A-Z0-9]/g, '');
-      if (cleanFp === ck ||
-          (ck.length >= 4 && cleanFp.includes(ck))) {
-        part = Nexus.state.lib[k];
-        break;
-      }
+    for (const key in Nexus.state.lib) {
+      const cleanKey = key.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (cleanFp === cleanKey || (cleanKey.length >= 4 && cleanFp.includes(cleanKey))) { part = Nexus.state.lib[key]; break; }
     }
-
     if (part && part.pads && part.pads.length) {
       matched++;
-      const ang = Nexus.resolveAngleByPin1(
-        part.pads, mx, my, px, py, rot
-      );
-      const rad = ang * Math.PI / 180;
+      const angle = Nexus.resolveAngleByPin1(part.pads, mx, my, px, py, rot), rad = angle * Math.PI / 180;
       const cos = Math.cos(rad), sin = Math.sin(rad);
-      const swap = (Math.abs(ang) % 180) > 45 &&
-                   (Math.abs(ang) % 180) < 135;
-      part.pads.forEach((p, idx) => {
-        Nexus.state.pads.push({
-          comp: des, footprint: fp, pin: p.pin || (idx + 1),
-          layer: layer,
-          x: mx + (p.x * cos - p.y * sin),
-          y: my + (p.x * sin + p.y * cos),
-          w: swap ? (p.h || 0.6) : (p.w || 0.6),
-          h: swap ? (p.w || 0.6) : (p.h || 0.6),
-          strategy: p.strategy || null, selected: true
-        });
-      });
+      const swap = Math.abs(Math.sin(rad)) > 0.7;
+      part.pads.forEach((pad, index) => Nexus.state.pads.push({
+        comp: des, footprint: fp, pin: pad.pin || index + 1, layer,
+        x: mx + pad.x * cos - pad.y * sin, y: my + pad.x * sin + pad.y * cos,
+        w: swap ? (pad.h || 0.6) : (pad.w || 0.6), h: swap ? (pad.w || 0.6) : (pad.h || 0.6),
+        strategy: pad.strategy || null, selected: true
+      }));
     } else {
-      Nexus.state.pads.push({
-        comp: des, footprint: fp, pin: '1', layer: layer,
-        x: mx, y: my, w: 1.0, h: 1.0, selected: true, isFallback: true, rot: rot, comment: (c[hdr.findIndex(x=>x.includes('comment'))]||'')
-      });
+      Nexus.state.pads.push({ comp: des, footprint: fp, pin: '1', layer, x: mx, y: my, w: 1, h: 1, selected: true, isFallback: true, rot });
     }
   }
   Nexus.log(`CSV ${name}: распознано ${matched} из ${total}.`);
 };
 
+Nexus.state.rawGerber = [];
 Nexus.parseGerber = function(name, text) {
-  const scale = text.includes('%MOIN*%') ? 25.4 : 1.0;
-  const fs = text.match(/%FSLAX\d(\d)Y\d(\d)\*%/);
-  const div = Math.pow(10, fs ? parseInt(fs[1], 10) : 4);
-  const layer = name.toLowerCase().includes('gbp') ? 'B' : 'T';
-  const ap = {};
-  const apRe = /%ADD(\d+)([CR]),([0-9.]+)(?:X([0-9.]+))?\*%/g;
-  let m;
-  while ((m = apRe.exec(text)) !== null) {
-    const w = parseFloat(m[3]) * scale;
-    const h = m[4] ? parseFloat(m[4]) * scale : w;
-    ap[m[1]] = { w: w, h: h };
-  }
-  let curD = null, cx = 0, cy = 0, cnt = 0;
-  text.split('*').forEach(blk => {
-    const b = blk.trim(), dm = b.match(/^D(\d+)$/);
-    if (dm && parseInt(dm[1], 10) >= 10) {
-      curD = dm[1]; return;
-    }
-    if (b.includes('D03')) {
-      const xm = b.match(/X(-?\d+)/), ym = b.match(/Y(-?\d+)/);
-      if (xm) cx = (parseInt(xm[1], 10) / div) * scale;
-      if (ym) cy = (parseInt(ym[1], 10) / div) * scale;
-      const a = ap[curD] || { w: 0.6, h: 0.6 };
-      Nexus.state.pads.push({
-        comp: 'GBR', footprint: 'PAD', pin: ++cnt, layer: layer,
-        x: cx, y: cy, w: a.w, h: a.h, selected: true
-      });
-    }
+  const scale = text.includes('%MOIN*%') ? 25.4 : 1;
+  const format = text.match(/%FSLAX\d(\d)Y\d(\d)\*%/);
+  const divisor = Math.pow(10, format ? parseInt(format[1], 10) : 4);
+  const layer = /gbp/i.test(name) ? 'B' : 'T', apertures = {};
+  const apertureRegex = /%ADD(\d+)([CR]),([0-9.]+)(?:X([0-9.]+))?\*%/g;
+  let match;
+  while ((match = apertureRegex.exec(text))) apertures[match[1]] = { w: parseFloat(match[3]) * scale, h: parseFloat(match[4] || match[3]) * scale };
+  let currentD = null, x = 0, y = 0, count = 0;
+  text.split('*').forEach(block => {
+    const value = block.trim(), d = value.match(/^D(\d+)$/);
+    if (d && parseInt(d[1], 10) >= 10) { currentD = d[1]; return; }
+    if (!value.includes('D03')) return;
+    const xm = value.match(/X(-?\d+)/), ym = value.match(/Y(-?\d+)/);
+    if (xm) x = parseInt(xm[1], 10) / divisor * scale;
+    if (ym) y = parseInt(ym[1], 10) / divisor * scale;
+    const aperture = apertures[currentD] || { w: 0.6, h: 0.6 };
+    const pad = { comp: 'GBR', footprint: 'PAD', pin: ++count, layer, x, y, w: aperture.w, h: aperture.h, selected: true };
+    Nexus.state.pads.push(pad);
+    Nexus.state.rawGerber.push(pad);
   });
-  Nexus.log(`Gerber ${name}: загружено ${cnt} площадок.`);
+  Nexus.log(`Gerber ${name}: загружено ${count} площадок.`);
 };
 
 Nexus.parseDXF = function(name, text) {
-  const lines = text.split(/\r?\n/).map(s => s.trim());
-  let i = 0, pCnt = 0, dCnt = 0;
+  const lines = text.split(/\r?\n/).map(line => line.trim());
+  let i = 0, pathCount = 0, dotCount = 0;
   while (i < lines.length - 1) {
-    const code = lines[i], val = lines[i + 1];
-    if (code === '0' && (val === 'POINT' || val === 'CIRCLE')) {
+    const code = lines[i], type = lines[i + 1];
+    if (code === '0' && (type === 'POINT' || type === 'CIRCLE')) {
       let x = 0, y = 0, r = 0.4; i += 2;
       while (i < lines.length - 1 && lines[i] !== '0') {
         if (lines[i] === '10') x = parseFloat(lines[i + 1]);
@@ -241,125 +162,43 @@ Nexus.parseDXF = function(name, text) {
         if (lines[i] === '40') r = parseFloat(lines[i + 1]);
         i += 2;
       }
-      Nexus.state.pads.push({
-        comp: 'DXF', footprint: val, pin: ++dCnt, layer: 'T',
-        x: x, y: y, w: r * 2, h: r * 2, selected: true
-      });
+      Nexus.state.pads.push({ comp: 'DXF', footprint: type, pin: ++dotCount, layer: 'T', x, y, w: r * 2, h: r * 2, selected: true });
       continue;
     }
-    if (code === '0' && val === 'LWPOLYLINE') {
-      const pts = []; let closed = false, curX = null; i += 2;
+    if (code === '0' && type === 'LWPOLYLINE') {
+      const points = []; let closed = false, currentX = null; i += 2;
       while (i < lines.length - 1 && lines[i] !== '0') {
-        if (lines[i] === '70' &&
-            (parseInt(lines[i + 1], 10) & 1)) closed = true;
-        if (lines[i] === '10') curX = parseFloat(lines[i + 1]);
-        if (lines[i] === '20' && curX !== null) {
-          pts.push([curX, parseFloat(lines[i + 1])]);
-          curX = null;
-        }
+        if (lines[i] === '70' && (parseInt(lines[i + 1], 10) & 1)) closed = true;
+        if (lines[i] === '10') currentX = parseFloat(lines[i + 1]);
+        if (lines[i] === '20' && currentX !== null) { points.push([currentX, parseFloat(lines[i + 1])]); currentX = null; }
         i += 2;
       }
-      if (closed && pts.length > 2) pts.push([...pts[0]]);
-      if (pts.length >= 2) {
-        Nexus.state.paths.push({
-          name: `DXF_${++pCnt}`, points: pts,
-          closed: closed, selected: true
-        });
-      }
+      if (closed && points.length > 2) points.push([...points[0]]);
+      if (points.length >= 2) Nexus.state.paths.push({ name: `DXF_${++pathCount}`, points, closed, selected: true });
       continue;
     }
     i += 2;
   }
-  Nexus.log(`DXF ${name}: точек ${dCnt}, контуров ${pCnt}`);
+  Nexus.log(`DXF ${name}: точек ${dotCount}, контуров ${pathCount}`);
 };
 
 Nexus.parseSVG = function(name, text) {
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(text, 'image/svg+xml');
-  let pCnt = 0;
-  doc.querySelectorAll('polyline, polygon').forEach(el => {
-    const rawStr = el.getAttribute('points') || '';
-    const raw = rawStr.trim().split(/[\s,]+/).map(Number);
-    const pts = [];
-for (let i = 0; i + 1 < raw.length; i += 2) {
-pts.push([raw[i], raw[i + 1]]);
-}
-const closed = el.tagName.toLowerCase() === 'polygon';
-if (closed && pts.length > 2) pts.push([...pts[0]]);
-if (pts.length >= 2) {
-Nexus.state.paths.push({
-name: SVG_${++pCnt}, points: pts,
-closed: closed, selected: true
-});
-}
-});
-doc.querySelectorAll('rect').forEach(el => {
-const x = parseFloat(el.getAttribute('x')) || 0;
-const y = parseFloat(el.getAttribute('y')) || 0;
-const w = parseFloat(el.getAttribute('width')) || 0;
-const h = parseFloat(el.getAttribute('height')) || 0;
-if (w > 0 && h > 0) {
-Nexus.state.paths.push({
-name: SVG_RECT_${++pCnt},
-points: [[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]],
-closed: true, selected: true
-});
-}
-});
-Nexus.log(SVG ${name}: контуров — ${pCnt});
-};
-
-Nexus.state.rawGerber = [];
-
-Nexus.buildFromGerber = function() {
-  const gbrPads = Nexus.state.rawGerber;
-  if (!gbrPads || !gbrPads.length || !Nexus.state.pads.length) return;
-
-  // Собираем центры уже распознанных падов, чтобы не дублировать их
-  const known = Nexus.state.pads.filter(p => !p.isFallback);
-  const unknowns = Nexus.state.pads.filter(p => p.isFallback);
-  if (!unknowns.length) return;
-
-  let rebuilt = 0;
-  const newPads = [];
-
-  unknowns.forEach(u => {
-    const rad = (u.rot || 0) * Math.PI / 180;
-    const cos = Math.cos(-rad), sin = Math.sin(-rad);
-    // Ищем площадки Gerber в радиусе 12 мм от центра детали, не занятые другими деталями
-    const hits = gbrPads.filter(g => {
-      if (g.layer !== u.layer) return false;
-      if (Math.hypot(g.x - u.x, g.y - u.y) > 12.0) return false;
-      return !known.some(k => Math.hypot(k.x - g.x, k.y - g.y) < 0.35);
-    });
-
-    if (hits.length >= 2) {
-      rebuilt++;
-      const libKey = (u.footprint || u.comment || u.comp).trim();
-      const libPads = [];
-      hits.forEach((h, idx) => {
-        const dx = h.x - u.x, dy = h.y - u.y;
-        libPads.push({
-          pin: idx + 1,
-          x: +(dx * cos - dy * sin).toFixed(3),
-          y: +(dx * sin + dy * cos).toFixed(3),
-          w: +h.w.toFixed(3),
-          h: +h.h.toFixed(3)
-        });
-        newPads.push({
-          comp: u.comp, footprint: libKey, pin: idx + 1,
-          layer: u.layer, x: h.x, y: h.y, w: h.w, h: h.h,
-          selected: true
-        });
-      });
-      if (libKey) Nexus.state.lib[libKey] = { pads: libPads };
-    } else {
-      newPads.push(u);
-    }
+  const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+  const parseError = doc.querySelector('parsererror');
+  if (parseError) throw new Error('Некорректный SVG');
+  let pathCount = 0;
+  doc.querySelectorAll('polyline, polygon').forEach(element => {
+    const raw = (element.getAttribute('points') || '').trim().split(/[\s,]+/).map(Number);
+    const points = [];
+    for (let i = 0; i + 1 < raw.length; i += 2) if (Number.isFinite(raw[i]) && Number.isFinite(raw[i + 1])) points.push([raw[i], raw[i + 1]]);
+    const closed = element.tagName.toLowerCase() === 'polygon';
+    if (closed && points.length > 2) points.push([...points[0]]);
+    if (points.length >= 2) Nexus.state.paths.push({ name: `SVG_${++pathCount}`, points, closed, selected: true });
   });
-
-  if (rebuilt > 0) {
-    Nexus.state.pads = known.concat(newPads);
-    Nexus.log('Автосборка из Gerber: восстановлено корпусов — ' + rebuilt);
-  }
+  doc.querySelectorAll('rect').forEach(element => {
+    const x = parseFloat(element.getAttribute('x')) || 0, y = parseFloat(element.getAttribute('y')) || 0;
+    const w = parseFloat(element.getAttribute('width')) || 0, h = parseFloat(element.getAttribute('height')) || 0;
+    if (w > 0 && h > 0) Nexus.state.paths.push({ name: `SVG_RECT_${++pathCount}`, points: [[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]], closed: true, selected: true });
+  });
+  Nexus.log(`SVG ${name}: контуров — ${pathCount}`);
 };
